@@ -18,7 +18,8 @@ return {
                 -- sign_priority = 8,
                 auto_close_list = true,
                 qf_position = "bottom",
-                save_file = vim.fn.expand("$HOME/.bookmarks"), -- Linux home directory path
+                save_file = vim.fn.expand("$HOME/.cns_bookmarks"), -- Global bookmarks file
+                scope_file = vim.fn.expand(".cns_bookmarks"), -- Scoped bookmarks file
                 keywords = {
                         ["@t"] = "☑️ ", -- Todo
                         ["@w"] = "⚠️ ", -- Warn
@@ -37,10 +38,10 @@ return {
                 local map = vim.keymap.set
 
                 map("n", "<leader>bi", function()
-                        local bookmarks = vim.fn.expand("$HOME/.bookmarks")
-                        local bms = vim.fn.getcwd() .. "/.bms"
-                        if vim.fn.filereadable(bms) == 1 then
-                                status = "Using project specific(scoped) bookmarks"
+                        local bookmarks = vim.fn.expand("$HOME/.cns_bookmarks")
+                        local bookmarks_scoped = vim.fn.getcwd() .. "/.cns_bookmarks"
+                        if vim.fn.filereadable(bookmarks_scoped) == 1 then
+                                status = "Using scoped(" .. bookmarks_scoped .. ") bookmarks"
                         elseif vim.fn.filereadable(bookmarks) == 1 then
                                 status = "Using global (" .. bookmarks .. ") bookmarks"
                         else

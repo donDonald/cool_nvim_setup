@@ -27,7 +27,7 @@ The whole idea is to gather all next features:
 * LSP(Language Server Protocol)
   * Python
   * Rust
-  * C/C++(TOBEDONE)
+  * C/C++
   * JS(TOBEDONE)
 
 
